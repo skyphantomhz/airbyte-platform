@@ -402,7 +402,7 @@ class ConnectionsControllerTest {
     every { workspaceHelper.getOrganizationForWorkspace(workspaceId) } returns organizationId
     every { entitlementService.checkEntitlement(OrganizationId(organizationId), UnimitedConnectionsEntitlement) } returns
       EntitlementResult(UnimitedConnectionsEntitlement.featureId, false)
-    every { connectionDataService.countConnectionsForOrganization(organizationId) } returns 150
+    every { connectionDataService.countConnectionsForOrganization(organizationId) } returns ConnectionsController.CONNECTION_LIMIT + 1
 
     val exception =
       org.junit.jupiter.api.Assertions.assertThrows(ApplicationErrorKnownException::class.java) {
