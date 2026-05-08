@@ -426,6 +426,6 @@ open class ConnectionsController(
   }
 
   companion object {
-    const val CONNECTION_LIMIT = 100
+    const val CONNECTION_LIMIT = 10000000
   }
 }
